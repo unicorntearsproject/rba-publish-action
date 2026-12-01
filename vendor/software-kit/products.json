@@ -67,8 +67,8 @@
  },
  "slipway": {
   "name": "Slipway",
-  "tagline": "Slipway: write a Rusty Bucket USB stick on Windows.",
-  "pitch": "One small Windows program: double-click it, pick a USB stick, and get a working Rusty Bucket stick. It lists only removable USB drives, checks the release signature and every file's hash before it writes, and reads the stick back to compare when it's done.",
+  "tagline": "Put Rusty Bucket AI OS on a USB stick, straight from Windows.",
+  "pitch": "Slipway downloads the newest Rusty Bucket release, checks every byte against our signatures, and writes a bootable stick you can try or install from. One small program, nothing to install, and it refuses anything that isn't really ours.",
   "accent": "rust"
  },
  "u-studio-video-editor": {

@@ -5,6 +5,18 @@ Callers pin commit SHAs; each entry names what changed for them.
 
 ## [Unreleased]
 
+### Added
+
+- **A fourth product, Slipway** (`scripts/products/slipway.json`; the user's decision 2026-12-01): RB's Windows stick
+  writer, one portable `slipway-<v>-windows-x64.exe`, alias `slipway/latest/slipway-latest-windows-x64.exe`, source
+  `Rusty-Bucket-AI-OS/slipway` (tag `v<version>`).
+  - Its release key `BC16E614…6B474320` (ed25519, made and held by RB) is pinned in `keys/`, published as
+    `keys/slipway-release-BC16E614-bab4d345.asc`.
+  - It is verified in test 25 against RB's real signed 0.9.10 `SHA256SUMS`.
+  - The page kit is re-vendored at website-primary `1f469f7` (manifest `d8ac931`), with Slipway's card (accent
+    `rust`, no icon).
+  - The products test accepts display data without an icon key.
+
 ### Changed
 
 - Page kit re-vendored at website-primary `8b82388` (manifest `3c48044`): "Welcome tour"
