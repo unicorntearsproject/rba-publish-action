@@ -236,7 +236,7 @@ class TwoProducts(unittest.TestCase):
                 d = KIT_PRODUCTS[p]
                 self.assertEqual(d["name"], CONFS[p]["display_name"])
                 self.assertIn(f'class="product accent-{d["accent"]}"', html)
-                if d["icon"]:
+                if d.get("icon"):  # the kit may name none (Slipway): its gradient tile
                     self.assertIn(f'/_kit/{d["icon"]}-96.', html)
                     self.assertNotIn("product-icon-blank", html)
                 else:  # the kit's own choice (Unicorn Cloak has no icon yet)
