@@ -1,0 +1,24 @@
+{
+  "product": "slipway",
+  "display_name": "Slipway",
+  "key_file": "keys/slipway-release.asc",
+  "key_fingerprint": "PENDING-RB-SLIPWAY-RELEASE-KEY",
+  "key_url_path": "keys/slipway-release-PENDING.asc",
+  "manifest": "slipway-latest.json",
+  "checksums_file": "checksums",
+  "source_repo": "Rusty-Bucket-AI-OS/slipway",
+  "files": {
+    "windows-exe": "slipway-{v}-windows-x64.exe",
+    "checksums": "slipway-{v}-SHA256SUMS"
+  },
+  "aliases": {
+    "windows-exe": "slipway-latest-windows-x64.exe"
+  },
+  "platforms": {
+    "windows-exe": {
+      "os": "windows",
+      "kind": "portable",
+      "label": "Windows (.exe)"
+    }
+  }
+}
