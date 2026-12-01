@@ -65,6 +65,12 @@
    }
   ]
  },
+ "slipway": {
+  "name": "Slipway",
+  "tagline": "Slipway: write a Rusty Bucket USB stick on Windows.",
+  "pitch": "One small Windows program: double-click it, pick a USB stick, and get a working Rusty Bucket stick. It lists only removable USB drives, checks the release signature and every file's hash before it writes, and reads the stick back to compare when it's done.",
+  "accent": "rust"
+ },
  "u-studio-video-editor": {
   "name": "U-Stu Video Editor",
   "tagline": "A fast, focused video editor for people who talk on camera.",
