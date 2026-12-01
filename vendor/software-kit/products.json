@@ -65,6 +65,12 @@
    }
   ]
  },
+ "slipway": {
+  "name": "Slipway",
+  "tagline": "Put Rusty Bucket AI OS on a USB stick, straight from Windows.",
+  "pitch": "Slipway downloads the newest Rusty Bucket release, checks every byte against our signatures, and writes a bootable stick you can try or install from. One small program, nothing to install, and it refuses anything that isn't really ours.",
+  "accent": "rust"
+ },
  "u-studio-video-editor": {
   "name": "U-Stu Video Editor",
   "tagline": "A fast, focused video editor for people who talk on camera.",
