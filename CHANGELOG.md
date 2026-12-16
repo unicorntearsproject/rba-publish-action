@@ -5,6 +5,15 @@ Callers pin commit SHAs; each entry names what changed for them.
 
 ## [Unreleased]
 
+### Changed
+
+- **Rusty Wave's source repository moved to the org** (the user, 2026-12-16): `source_repo` in
+  `scripts/products/rusty-wave.json` is `Rusty-Bucket-AI-OS/rusty-wave-media-player` (same repository ID, 1407931525).
+  For callers: the tag gate now confirms Rusty Wave's tags there, and the catalog's `source_url`, which is the site's
+  "Source code" link, points there from the next publish or render. RW needs this pin to publish from the new repo
+  without relying on GitHub's redirect from the old name. The site-link test also accepts product sources under
+  `Rusty-Bucket-AI-OS/`.
+
 ### Added
 
 - **A fourth product, Slipway** (`scripts/products/slipway.json`; the user's decision 2026-12-01): RB's Windows stick
