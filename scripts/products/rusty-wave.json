@@ -34,7 +34,7 @@
     "control": "linux-appimage-zsync",
     "target": "linux-appimage"
   },
-  "source_repo": "unicorntearsproject/rusty-media-player",
+  "source_repo": "Rusty-Bucket-AI-OS/rusty-wave-media-player",
   "build_info": {
     "file": "web-pwa",
     "path": "build-info.json"

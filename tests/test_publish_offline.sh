@@ -116,13 +116,13 @@ if run "$work/good" 0.0.6; then nok "wrong version accepted"; else ok "wrong ver
 
 # 7. Tag gate: annotated tags are dereferenced to their commit.
 export FAKE_GH_TAG=annotated
-if run "$work/good" 0.0.5; then expect "tag ok: unicorntearsproject/rusty-media-player v0.0.5 = $FAKE_GH_SHA" "annotated tag: dereferenced to its commit"
+if run "$work/good" 0.0.5; then expect "tag ok: Rusty-Bucket-AI-OS/rusty-wave-media-player v0.0.5 = $FAKE_GH_SHA" "annotated tag: dereferenced to its commit"
 else nok "annotated tag refused"; cat "$work/out"; fi
 
 # 8. Tag gate: a missing tag aborts before anything else happens.
 export FAKE_GH_TAG=missing
 if run "$work/good" 0.0.5; then nok "missing tag accepted"; else
-  expect "tag v0.0.5 doesn't exist in unicorntearsproject/rusty-media-player" "missing tag: refused"
+  expect "tag v0.0.5 doesn't exist in Rusty-Bucket-AI-OS/rusty-wave-media-player" "missing tag: refused"
   if grep -q 'PUT' "$work/out"; then nok "missing tag: still planned uploads"; else ok "missing tag: nothing planned"; fi
 fi
 
@@ -181,7 +181,7 @@ if run "$work/rc1" v1.0.0-rc1 "$work/live-old.json"; then
   expect 'PUT  rusty-wave/1.0.0-rc1/rusty-wave_1.0.0~rc1_amd64.deb' "rc: Debian name under rusty-wave/1.0.0-rc1/"
   expect 'PUT  rusty-wave/1.0.0-rc1/rusty-wave-1.0.0-0.1.rc1.x86_64.rpm' "rc: RPM name (Fedora pre-release release)"
   expect 'rusty-wave/latest/rusty-wave-latest-x86_64.AppImage  (+ .asc) from rusty-wave-1.0.0-rc1-x86_64.AppImage' "rc: latest/ moves for a pre-release"
-  expect 'tag ok: unicorntearsproject/rusty-media-player v1.0.0-rc1' "rc: tag gate checks v1.0.0-rc1"
+  expect 'tag ok: Rusty-Bucket-AI-OS/rusty-wave-media-player v1.0.0-rc1' "rc: tag gate checks v1.0.0-rc1"
   expect 'PUT  rusty-wave/1.0.0-rc1/release.json  (If-None-Match' "rc: plans the immutable release record"
   expect "PUT  $KEYPATH  (If-None-Match, once)" "rc: plans the key, once"
   expect 'PUT  catalog/latest/catalog.json' "rc: plans the catalog"
@@ -332,14 +332,14 @@ if (export FAKE_S3_DIR=$real PATH="$ROOT/tests/fake-aws:$PATH" PRODUCTS=$work/pr
   if ((nav_ok)); then ok "real kit: the grouped nav (three A-Z menus), twelve same-tab links in order, Software current"
   else nok "real kit: nav bar missing or wrong"; echo "$got"; fi
   # The product's source link (catalog source_url) under the platforms.
-  if grep -q 'href="https://github.com/unicorntearsproject/rusty-media-player"' "$real/index.html" \
+  if grep -q 'href="https://github.com/Rusty-Bucket-AI-OS/rusty-wave-media-player"' "$real/index.html" \
      && grep -q 'Source code' "$real/index.html" \
      && grep -q 'Fully audited &amp; tested by AI' "$real/index.html"; then
     ok "real kit: each product links its GitHub source with the audited note"
   else nok "real kit: source link missing"; fi
   others=$(grep -rhoE 'href="https?://[^"]+"' "$real" --include=index.html | sort -u \
     | grep -vE '^href="https://(software\.rustybucket\.ai|rustybucket\.ai|wave\.rustybucket\.ai|crispdesktop\.ai|crispcloud\.ai)(/[^"]*)?"$' \
-    | grep -vxE 'href="https://x\.com/rustybucketai"|href="https://github\.com/orgs/Rusty-Bucket-AI-OS/"|href="https://github\.com/unicorntearsproject/[A-Za-z0-9._-]+"' || true)
+    | grep -vxE 'href="https://x\.com/rustybucketai"|href="https://github\.com/orgs/Rusty-Bucket-AI-OS/"|href="https://github\.com/(unicorntearsproject|Rusty-Bucket-AI-OS)/[A-Za-z0-9._-]+"' || true)
   if [[ -z $others ]]; then ok "real kit: no external links beyond our sites (Crisp included), X, GitHub and product sources"
   else nok "real kit: unexpected external links"; echo "$others"; fi
 else nok "real kit render_site failed"; cat "$work/out"; fi
