@@ -7,6 +7,8 @@ Callers pin commit SHAs; each entry names what changed for them.
 
 ### Changed
 
+- **Page kit `0d986ef`** (manifest at website-primary `9d03d2c`; RBA Strategist, 2026-12-23): `assets/rusty.css` adds
+  one theme token, `--dur-secret-clipboard-clear: 30000ms`, which no page uses yet. Nothing changes for callers.
 - **Rusty Wave's source repository moved to the org** (the user, 2026-12-16): `source_repo` in
   `scripts/products/rusty-wave.json` is `Rusty-Bucket-AI-OS/rusty-wave-media-player` (same repository ID, 1407931525).
   For callers: the tag gate now confirms Rusty Wave's tags there, and the catalog's `source_url`, which is the site's
